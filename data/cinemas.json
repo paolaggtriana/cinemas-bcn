@@ -1,0 +1,20 @@
+[
+{"id":"cinesa-som","name":"Cinesa SOM Multiespai","chain":"cinesa","url":"https://www.cinesa.es","passes":["Cinesa Unlimited"]},
+{"id":"cinesa-diagonal-mar","name":"Cinesa Diagonal Mar","chain":"cinesa","url":"https://www.cinesa.es","passes":["Cinesa Unlimited"]},
+{"id":"cinesa-diagonal","name":"Cinesa Diagonal","chain":"cinesa","url":"https://www.cinesa.es","passes":["Cinesa Unlimited"]},
+{"id":"yelmo-maquinista","name":"Cine Yelmo Westfield La Maquinista","chain":"yelmo","url":"https://yelmocines.es","passes":[]},
+{"id":"mooby-glories","name":"MOOBY Glòries","chain":"mooby","url":"https://www.moobycinemas.com","passes":[]},
+{"id":"mooby-arenas","name":"MOOBY Arenas de Barcelona","chain":"mooby","url":"https://www.moobycinemas.com","passes":[]},
+{"id":"verdi","name":"Cinemes Verdi","chain":"verdi","url":"https://www.cines-verdi.com","passes":[]},
+{"id":"verdi-park","name":"Verdi Park Barcelona","chain":"verdi","url":"https://www.cines-verdi.com","passes":[]},
+{"id":"texas","name":"Cines Texas","chain":"texas","url":"","passes":[]},
+{"id":"mooby-balmes","name":"Mooby Balmes Versión Original","chain":"mooby","url":"https://www.moobycinemas.com","passes":[]},
+{"id":"mooby-aribau","name":"MOOBY Aribau","chain":"mooby","url":"https://www.moobycinemas.com","passes":[]},
+{"id":"mooby-bosque","name":"MOOBY Bosque","chain":"mooby","url":"https://www.moobycinemas.com","passes":[]},
+{"id":"mooby-sarria","name":"MOOBY Gran Sarrià","chain":"mooby","url":"https://www.moobycinemas.com","passes":[]},
+{"id":"girona","name":"Cinemes Girona","chain":"girona","url":"","passes":[]},
+{"id":"renoir","name":"Cines Renoir Floridablanca","chain":"renoir","url":"","passes":[]},
+{"id":"phenomena","name":"Phenomena Experience","chain":"phenomena","url":"","passes":[]},
+{"id":"zumzeig","name":"Zumzeig Cinecooperativa","chain":"zumzeig","url":"","passes":[]},
+{"id":"filmoteca","name":"Filmoteca de Catalunya","chain":"filmoteca","url":"https://www.filmoteca.cat","passes":[]}
+]
