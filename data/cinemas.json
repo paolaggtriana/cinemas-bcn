@@ -1,135 +1,149 @@
 [
-{
-"id": "cinesa-som",
-"name": "Cinesa SOM Multiespai",
-"chain": "cinesa",
-"url": "https://www.cinesa.es",
-"passes": [
-"Cinesa Unlimited"
-]
-},
-{
-"id": "cinesa-diagonal-mar",
-"name": "Cinesa Diagonal Mar",
-"chain": "cinesa",
-"url": "https://www.cinesa.es",
-"passes": [
-"Cinesa Unlimited"
-]
-},
-{
-"id": "cinesa-diagonal",
-"name": "Cinesa Diagonal",
-"chain": "cinesa",
-"url": "https://www.cinesa.es",
-"passes": [
-"Cinesa Unlimited"
-]
-},
-{
-"id": "yelmo-maquinista",
-"name": "Cine Yelmo Westfield La Maquinista",
-"chain": "yelmo",
-"url": "https://yelmocines.es",
-"passes": []
-},
-{
-"id": "mooby-glories",
-"name": "MOOBY Glòries",
-"chain": "mooby",
-"url": "https://www.moobycinemas.com",
-"passes": []
-},
-{
-"id": "mooby-arenas",
-"name": "MOOBY Arenas de Barcelona",
-"chain": "mooby",
-"url": "https://www.moobycinemas.com",
-"passes": []
-},
-{
-"id": "verdi",
-"name": "Cinemes Verdi",
-"chain": "verdi",
-"url": "https://www.cines-verdi.com",
-"passes": [],
-"tucine": "https://tucine.app/cine/1592-cinemes-verdi-barcelona/"
-},
-{
-"id": "verdi-park",
-"name": "Verdi Park Barcelona",
-"chain": "verdi",
-"url": "https://www.cines-verdi.com",
-"passes": []
-},
-{
-"id": "texas",
-"name": "Cines Texas",
-"chain": "texas",
-"url": "",
-"passes": []
-},
-{
-"id": "mooby-balmes",
-"name": "Mooby Balmes Versión Original",
-"chain": "mooby",
-"url": "https://www.moobycinemas.com",
-"passes": []
-},
-{
-"id": "mooby-aribau",
-"name": "MOOBY Aribau",
-"chain": "mooby",
-"url": "https://www.moobycinemas.com",
-"passes": []
-},
-{
-"id": "mooby-bosque",
-"name": "MOOBY Bosque",
-"chain": "mooby",
-"url": "https://www.moobycinemas.com",
-"passes": []
-},
-{
-"id": "mooby-sarria",
-"name": "MOOBY Gran Sarrià",
-"chain": "mooby",
-"url": "https://www.moobycinemas.com",
-"passes": []
-},
-{
-"id": "girona",
-"name": "Cinemes Girona",
-"chain": "girona",
-"url": "",
-"passes": []
-},
-{
-"id": "renoir",
-"name": "Cines Renoir Floridablanca",
-"chain": "renoir",
-"url": "",
-"passes": []
-},
-{
-"id": "phenomena",
-"name": "Phenomena Experience",
-"chain": "phenomena",
-"url": "",
-"passes": []
-},
-{
-"id": "zumzeig",
-"name": "Zumzeig Cinecooperativa",
-"chain": "zumzeig",
-"url": "",
-"passes": []
-},
-{
-"id": "filmoteca",
-"name": "Filmoteca de Catalunya",
-"chain": "filmoteca",
-"url": "https://www.filmoteca.cat",
-"passes": []
-}
+ {
+  "id": "cinesa-som",
+  "name": "Cinesa SOM Multiespai",
+  "chain": "cinesa",
+  "url": "https://tucine.app/cine/57-som-multiespai/",
+  "passes": [
+   "Cinesa Unlimited"
+  ],
+  "tucine": "https://tucine.app/cine/57-som-multiespai/"
+ },
+ {
+  "id": "cinesa-diagonal-mar",
+  "name": "Cinesa Diagonal Mar",
+  "chain": "cinesa",
+  "url": "https://tucine.app/cine/67-diagonal-mar/",
+  "passes": [
+   "Cinesa Unlimited"
+  ],
+  "tucine": "https://tucine.app/cine/67-diagonal-mar/"
+ },
+ {
+  "id": "cinesa-diagonal",
+  "name": "Cinesa Diagonal",
+  "chain": "cinesa",
+  "url": "https://tucine.app/cine/54-diagonal/",
+  "passes": [
+   "Cinesa Unlimited"
+  ],
+  "tucine": "https://tucine.app/cine/54-diagonal/"
+ },
+ {
+  "id": "yelmo-maquinista",
+  "name": "Cine Yelmo Westfield La Maquinista",
+  "chain": "yelmo",
+  "url": "https://tucine.app/cine/24-westfield-la-maquinista/",
+  "passes": [],
+  "tucine": "https://tucine.app/cine/24-westfield-la-maquinista/"
+ },
+ {
+  "id": "mooby-glories",
+  "name": "MOOBY Glòries",
+  "chain": "mooby",
+  "url": "https://tucine.app/cine/1599-mooby-glories/",
+  "passes": [],
+  "tucine": "https://tucine.app/cine/1599-mooby-glories/"
+ },
+ {
+  "id": "mooby-arenas",
+  "name": "MOOBY Arenas de Barcelona",
+  "chain": "mooby",
+  "url": "https://tucine.app/cine/1595-mooby-arenas-de-barcelona/",
+  "passes": [],
+  "tucine": "https://tucine.app/cine/1595-mooby-arenas-de-barcelona/"
+ },
+ {
+  "id": "verdi",
+  "name": "Cinemes Verdi",
+  "chain": "verdi",
+  "url": "https://tucine.app/cine/1592-cinemes-verdi-barcelona/",
+  "passes": [],
+  "tucine": "https://tucine.app/cine/1592-cinemes-verdi-barcelona/"
+ },
+ {
+  "id": "verdi-park",
+  "name": "Verdi Park Barcelona",
+  "chain": "verdi",
+  "url": "https://www.cines-verdi.com",
+  "passes": []
+ },
+ {
+  "id": "texas",
+  "name": "Cines Texas",
+  "chain": "texas",
+  "url": "",
+  "passes": []
+ },
+ {
+  "id": "mooby-balmes",
+  "name": "Mooby Balmes Versión Original",
+  "chain": "mooby",
+  "url": "https://tucine.app/cine/1597-mooby-balmes/",
+  "passes": [],
+  "tucine": "https://tucine.app/cine/1597-mooby-balmes/"
+ },
+ {
+  "id": "mooby-aribau",
+  "name": "MOOBY Aribau",
+  "chain": "mooby",
+  "url": "https://tucine.app/cine/1596-mooby-aribau/",
+  "passes": [],
+  "tucine": "https://tucine.app/cine/1596-mooby-aribau/"
+ },
+ {
+  "id": "mooby-bosque",
+  "name": "MOOBY Bosque",
+  "chain": "mooby",
+  "url": "https://tucine.app/cine/1598-mooby-bosque/",
+  "passes": [],
+  "tucine": "https://tucine.app/cine/1598-mooby-bosque/"
+ },
+ {
+  "id": "mooby-sarria",
+  "name": "MOOBY Gran Sarrià",
+  "chain": "mooby",
+  "url": "https://tucine.app/cine/1600-mooby-gran-sarria-club/",
+  "passes": [],
+  "tucine": "https://tucine.app/cine/1600-mooby-gran-sarria-club/"
+ },
+ {
+  "id": "girona",
+  "name": "Cinemes Girona",
+  "chain": "girona",
+  "url": "https://tucine.app/cine/1593-cinemes-girona/",
+  "passes": [],
+  "tucine": "https://tucine.app/cine/1593-cinemes-girona/"
+ },
+ {
+  "id": "renoir",
+  "name": "Cines Renoir Floridablanca",
+  "chain": "renoir",
+  "url": "https://tucine.app/cine/770-renoir-floridablanca/",
+  "passes": [],
+  "tucine": "https://tucine.app/cine/770-renoir-floridablanca/"
+ },
+ {
+  "id": "phenomena",
+  "name": "Phenomena Experience",
+  "chain": "phenomena",
+  "url": "https://tucine.app/cine/1588-phenomena-experience/",
+  "passes": [],
+  "tucine": "https://tucine.app/cine/1588-phenomena-experience/"
+ },
+ {
+  "id": "zumzeig",
+  "name": "Zumzeig Cinecooperativa",
+  "chain": "zumzeig",
+  "url": "https://tucine.app/cine/2085-zumzeig-cinema/",
+  "passes": [],
+  "tucine": "https://tucine.app/cine/2085-zumzeig-cinema/"
+ },
+ {
+  "id": "filmoteca",
+  "name": "Filmoteca de Catalunya",
+  "chain": "filmoteca",
+  "url": "https://www.filmoteca.cat",
+  "passes": []
+ }
 ]
