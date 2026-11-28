@@ -38,7 +38,7 @@ input[type=file]{display:none}label.f{cursor:pointer}
 <div class="row">
 <input type="search" id="q" placeholder="Search a film…">
 <select id="cin"></select><select id="pass"></select>
-<select id="ver"><option value="">All versions</option><option>VOSE</option><option>VOSC</option><option>Dubbed</option></select>
+<select id="ver"></select>
 </div>
 <div class="row">
 <label class="f">Import Letterboxd watchlist (CSV)<input type="file" id="file" accept=".csv"></label>
@@ -47,6 +47,7 @@ input[type=file]{display:none}label.f{cursor:pointer}
 </div>
 <div id="out"></div>
 <p class="sub" id="upd"></p>
+<p class="sub">Showtimes from <a href="https://tucine.app" rel="noopener">tucine.app</a>, <a href="https://www.filmoteca.cat" rel="noopener">Filmoteca de Catalunya</a> and <a href="https://espaitexas.cat" rel="noopener">Espai Texas</a>. Always check the cinema before you go.</p>
 </main>
 <script>
 const $=i=>document.getElementById(i);
@@ -64,6 +65,7 @@ async function init(){
  ROWS=d.screenings;
  if(!ROWS.length){ROWS=demoRows();$("demo").hidden=false}
  else if(d.updated)$("upd").textContent="Last updated "+new Date(d.updated).toLocaleString("en-GB");
+ $("ver").innerHTML='<option value="">All versions</option>'+[...new Set(ROWS.map(r=>r.version).filter(Boolean))].sort().map(v=>`<option>${esc(v)}</option>`).join("");
  $("cin").innerHTML='<option value="">All cinemas</option>'+CIN.map(c=>`<option value="${c.id}">${c.name}</option>`).join("");
  const ps=[...new Set(CIN.flatMap(c=>c.passes))];
  $("pass").innerHTML='<option value="">No pass filter</option>'+ps.map(p=>`<option>${p}</option>`).join("");
