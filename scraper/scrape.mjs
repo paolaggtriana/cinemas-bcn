@@ -10,7 +10,7 @@ const ok = r => r && r.title && /^\d{4}-\d\d-\d\d$/.test(r.date) && /^\d\d:\d\d$
 let out = [];
 for (const c of cinemas) {
   try {
-    const rows = (await adapters[c.chain](c)).filter(ok);
+    const rows = (await (c.tucine ? adapters.tucine : adapters[c.chain])(c)).filter(ok);
     if (!rows.length) throw new Error("no valid rows");
     out.push(...rows.map(r => ({ ...r, cinema: c.id })));
     console.log("OK  ", c.id, rows.length);
