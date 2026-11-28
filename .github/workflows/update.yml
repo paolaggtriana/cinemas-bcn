@@ -4,22 +4,27 @@ on:
   push: { branches: [main] }
   workflow_dispatch:
 permissions: { contents: write, pages: write, id-token: write }
-concurrency: { group: pages, cancel-in-progress: true }
+concurrency: { group: pages, cancel-in-progress: false }
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
-        with: { node-version: 20 }
+        with: { node-version: 22 }
       - run: npm install
       - run: npm run scrape
+      - name: Sync Letterboxd watchlist
+        run: node scraper/letterboxd.mjs
+        env:
+          LETTERBOXD_USER: ${{ vars.LETTERBOXD_USER }}
       - name: Commit data
         run: |
           git config user.name "github-actions"
           git config user.email "actions@github.com"
           git add data/screenings.json
-          git diff --cached --quiet || (git commit -m "Update screenings" && git push)
+          git add data/watchlist.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Update data" && git push)
       - name: Assemble site
         run: |
           mkdir _site
