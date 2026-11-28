@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CineBCN: film screenings in Barcelona</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎬</text></svg>">
+<style>
+:root{--bg:#f6f4ef;--card:#fff;--tx:#1b1b1f;--mu:#6b6b75;--ac:#c8102e;--bd:#e2ded4;--hi:#fff3d6;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#181b22;--tx:#eceae4;--mu:#9a9aa6;--ac:#ff4d63;--bd:#2a2e38;--hi:#3a3016;color-scheme:dark}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif}
+main{max-width:820px;margin:0 auto;padding:20px 16px 48px}
+h1{margin:0;font-size:1.6rem;letter-spacing:-.02em}h1 span{color:var(--ac)}
+.sub{color:var(--mu);margin:2px 0 14px}
+.demo{background:var(--hi);border:1px solid var(--bd);border-radius:8px;padding:8px 12px;font-size:.85rem;margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+select,input[type=search],button,label.f{font:inherit;padding:7px 10px;border:1px solid var(--bd);border-radius:8px;background:var(--card);color:var(--tx);max-width:100%}
+button{cursor:pointer}button.on{background:var(--ac);color:#fff;border-color:var(--ac)}button:disabled{opacity:.5;cursor:default}
+input[type=file]{display:none}label.f{cursor:pointer}
+.film{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+.film.wl{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.film h2{font-size:1.05rem;margin:0}.film h2 small{color:var(--mu);font-weight:400}
+.tag{font-size:.7rem;border:1px solid var(--bd);border-radius:99px;padding:1px 7px;margin-left:6px;color:var(--mu)}
+.tag.w{background:var(--ac);color:#fff;border-color:var(--ac)}
+.cin{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin-top:6px}
+.cin b{font-weight:600;min-width:200px}
+.t{background:var(--bg);border:1px solid var(--bd);border-radius:6px;padding:1px 8px;font-variant-numeric:tabular-nums;color:inherit;text-decoration:none}
+.t small{color:var(--mu);margin-left:4px}
+.empty{color:var(--mu);text-align:center;padding:30px}
+</style>
+</head>
+<body>
+<main>
+<h1>Cine<span>BCN</span></h1>
+<p class="sub">Film screenings in Barcelona, filtered by your pass and your Letterboxd watchlist.</p>
+<div id="demo" class="demo" hidden><b>Demo data.</b> No real schedules have been loaded yet; these are sample entries.</div>
+<div class="row" id="days"></div>
+<div class="row">
+<input type="search" id="q" placeholder="Search a film…">
+<select id="cin"></select><select id="pass"></select>
+<select id="ver"><option value="">All versions</option><option>VOSE</option><option>VOSC</option><option>Dubbed</option></select>
+</div>
+<div class="row">
+<label class="f">Import Letterboxd watchlist (CSV)<input type="file" id="file" accept=".csv"></label>
+<button id="wlbtn" disabled>Only my watchlist</button>
+<span id="wlinfo" class="sub" style="margin:0;align-self:center"></span>
+</div>
+<div id="out"></div>
+<p class="sub" id="upd"></p>
+</main>
+<script>
+const $=i=>document.getElementById(i);
+const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+const iso=o=>{const d=new Date();d.setDate(d.getDate()+o);return new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Madrid"}).format(d)};
+let CIN=[],ROWS=[],DATES=[],day="",wl=null,wlOnly=false;
+try{const x=localStorage.getItem("wl");if(x)wl=new Set(JSON.parse(x))}catch(e){}
+
+function demoRows(){const s=[["Paris, Texas",1984,"VOSE","verdi","18:00"],["Paris, Texas",1984,"VOSE","filmoteca","20:00"],["In the Mood for Love",2000,"VOSE","renoir","19:00"],["Stalker",1979,"VOSC","filmoteca","16:30"],["Playtime",1967,"VOSE","zumzeig","20:30"],["Dune: Part Two",2024,"Dubbed","cinesa-diagonal-mar","19:30"]];
+return [0,1,2,3].flatMap(o=>s.filter((r,i)=>(i+o)%4!==3).map(r=>({title:r[0],year:r[1],version:r[2],cinema:r[3],time:r[4],date:iso(o)})))}
+
+async function init(){
+ CIN=await (await fetch("data/cinemas.json")).json();
+ let d={screenings:[]};try{d=await (await fetch("data/screenings.json")).json()}catch(e){}
+ ROWS=d.screenings;
+ if(!ROWS.length){ROWS=demoRows();$("demo").hidden=false}
+ else if(d.updated)$("upd").textContent="Last updated "+new Date(d.updated).toLocaleString("en-GB");
+ $("cin").innerHTML='<option value="">All cinemas</option>'+CIN.map(c=>`<option value="${c.id}">${c.name}</option>`).join("");
+ const ps=[...new Set(CIN.flatMap(c=>c.passes))];
+ $("pass").innerHTML='<option value="">No pass filter</option>'+ps.map(p=>`<option>${p}</option>`).join("");
+ DATES=[...new Set(ROWS.map(r=>r.date))].sort().slice(0,10);day=DATES[0]||"";
+ const t=iso(0),f=new Intl.DateTimeFormat("en-GB",{weekday:"short",day:"numeric",month:"short"});
+ $("days").innerHTML=DATES.map(x=>`<button class="day${x===day?" on":""}" data-d="${x}">${x===t?"Today":f.format(new Date(x+"T12:00"))}</button>`).join("");
+ wlState();render()}
+$("days").onclick=e=>{const b=e.target.closest(".day");if(!b)return;day=b.dataset.d;document.querySelectorAll(".day").forEach(x=>x.classList.toggle("on",x===b));render()};
+["q","cin","pass","ver"].forEach(i=>$(i).oninput=render);
+$("wlbtn").onclick=()=>{wlOnly=!wlOnly;$("wlbtn").classList.toggle("on",wlOnly);render()};
+function csvRows(t){const r=[];let c="",row=[],q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch=='"'&&t[i+1]=='"'){c+='"';i++}else if(ch=='"')q=false;else c+=ch}else if(ch=='"')q=true;else if(ch==","){row.push(c);c=""}else if(ch=="\n"){row.push(c.replace(/\r$/,""));r.push(row);row=[];c=""}else c+=ch}if(c||row.length){row.push(c);r.push(row)}return r}
+$("file").onchange=async e=>{const f=e.target.files[0];if(!f)return;const r=csvRows(await f.text()),h=r[0].map(x=>x.trim().toLowerCase()),ni=h.indexOf("name"),yi=h.indexOf("year");
+ if(ni<0){$("wlinfo").textContent="Not a Letterboxd watchlist CSV.";return}
+ wl=new Set(r.slice(1).filter(x=>x[ni]).map(x=>norm(x[ni])+"|"+(x[yi]||"")));
+ try{localStorage.setItem("wl",JSON.stringify([...wl]))}catch(e){}
+ wlState();render()};
+function wlState(){$("wlbtn").disabled=!wl;$("wlinfo").textContent=wl?wl.size+" films in your watchlist":""}
+const inWl=(t,y)=>wl&&(wl.has(norm(t)+"|"+(y||""))||wl.has(norm(t)+"|"));
+function render(){
+ const q=norm($("q").value),c=$("cin").value,p=$("pass").value,v=$("ver").value,names=Object.fromEntries(CIN.map(x=>[x.id,x]));
+ const films=new Map();
+ for(const r of ROWS){const ci=names[r.cinema];if(!ci||r.date!==day)continue;
+  if(c&&r.cinema!==c||p&&!ci.passes.includes(p)||v&&r.version!==v||q&&!norm(r.title).includes(q))continue;
+  const k=r.title+"|"+(r.year||"");if(!films.has(k))films.set(k,{t:r.title,y:r.year,by:{}});
+  (films.get(k).by[r.cinema]??=[]).push(r)}
+ let html="";
+ for(const f of films.values()){const w=inWl(f.t,f.y);if(wlOnly&&!w)continue;
+  const vs=[...new Set(Object.values(f.by).flat().map(r=>r.version).filter(Boolean))];
+  html+=`<div class="film${w?" wl":""}"><h2>${esc(f.t)} ${f.y?`<small>${f.y}</small>`:""}${vs.map(x=>`<span class="tag">${x}</span>`).join("")}${w?'<span class="tag w">Watchlist</span>':""}</h2>`+
+  Object.entries(f.by).map(([k,rs])=>`<div class="cin"><b>${esc(names[k].name)}</b>${rs.map(r=>{const a=r.url?`a href="${esc(r.url)}" target="_blank" rel="noopener"`:"span";return `<${a.split(" ")[0]}${a.includes(" ")?a.slice(a.indexOf(" ")):""} class="t">${r.time}</${a.split(" ")[0]}>`}).join("")}</div>`).join("")+"</div>"}
+ $("out").innerHTML=html||'<div class="empty">No screenings match these filters.</div>'}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+init();
+</script>
+</body>
+</html>
