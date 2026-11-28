@@ -41,8 +41,9 @@ input[type=file]{display:none}label.f{cursor:pointer}
 <select id="ver"></select>
 </div>
 <div class="row">
-<label class="f">Import Letterboxd watchlist (CSV)<input type="file" id="file" accept=".csv"></label>
+<label class="f">Use another watchlist (Letterboxd CSV)<input type="file" id="file" accept=".csv"></label>
 <button id="wlbtn" disabled>Only my watchlist</button>
+<button id="wlreset" hidden>Back to synced watchlist</button>
 <span id="wlinfo" class="sub" style="margin:0;align-self:center"></span>
 </div>
 <div id="out"></div>
@@ -53,8 +54,8 @@ input[type=file]{display:none}label.f{cursor:pointer}
 const $=i=>document.getElementById(i);
 const norm=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
 const iso=o=>{const d=new Date();d.setDate(d.getDate()+o);return new Intl.DateTimeFormat("sv-SE",{timeZone:"Europe/Madrid"}).format(d)};
-let CIN=[],ROWS=[],DATES=[],day="",wl=null,wlOnly=false;
-try{const x=localStorage.getItem("wl");if(x)wl=new Set(JSON.parse(x))}catch(e){}
+let CIN=[],ROWS=[],DATES=[],day="",wl=null,wlOnly=false,wlUser="",wlSrc="",wlSynced=null;
+try{const x=localStorage.getItem("wl");if(x){wl=new Set(JSON.parse(x));wlSrc="csv"}}catch(e){}
 
 function demoRows(){const s=[["Paris, Texas",1984,"VOSE","verdi","18:00"],["Paris, Texas",1984,"VOSE","filmoteca","20:00"],["In the Mood for Love",2000,"VOSE","renoir","19:00"],["Stalker",1979,"VOSC","filmoteca","16:30"],["Playtime",1967,"VOSE","zumzeig","20:30"],["Dune: Part Two",2024,"Dubbed","cinesa-diagonal-mar","19:30"]];
 return [0,1,2,3].flatMap(o=>s.filter((r,i)=>(i+o)%4!==3).map(r=>({title:r[0],year:r[1],version:r[2],cinema:r[3],time:r[4],date:iso(o)})))}
@@ -72,6 +73,9 @@ async function init(){
  DATES=[...new Set(ROWS.map(r=>r.date))].sort().slice(0,10);day=DATES[0]||"";
  const t=iso(0),f=new Intl.DateTimeFormat("en-GB",{weekday:"short",day:"numeric",month:"short"});
  $("days").innerHTML=DATES.map(x=>`<button class="day${x===day?" on":""}" data-d="${x}">${x===t?"Today":f.format(new Date(x+"T12:00"))}</button>`).join("");
+ try{const w=await (await fetch("data/watchlist.json")).json();
+  if(w.films&&w.films.length){wlSynced=new Set(w.films.map(f=>norm(f.title)+"|"+(f.year||"")));wlUser=w.user;
+   if(!wl){wl=wlSynced;wlSrc="synced"}}}catch(e){}
  wlState();render()}
 $("days").onclick=e=>{const b=e.target.closest(".day");if(!b)return;day=b.dataset.d;document.querySelectorAll(".day").forEach(x=>x.classList.toggle("on",x===b));render()};
 ["q","cin","pass","ver"].forEach(i=>$(i).oninput=render);
@@ -79,10 +83,13 @@ $("wlbtn").onclick=()=>{wlOnly=!wlOnly;$("wlbtn").classList.toggle("on",wlOnly);
 function csvRows(t){const r=[];let c="",row=[],q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch=='"'&&t[i+1]=='"'){c+='"';i++}else if(ch=='"')q=false;else c+=ch}else if(ch=='"')q=true;else if(ch==","){row.push(c);c=""}else if(ch=="\n"){row.push(c.replace(/\r$/,""));r.push(row);row=[];c=""}else c+=ch}if(c||row.length){row.push(c);r.push(row)}return r}
 $("file").onchange=async e=>{const f=e.target.files[0];if(!f)return;const r=csvRows(await f.text()),h=r[0].map(x=>x.trim().toLowerCase()),ni=h.indexOf("name"),yi=h.indexOf("year");
  if(ni<0){$("wlinfo").textContent="Not a Letterboxd watchlist CSV.";return}
- wl=new Set(r.slice(1).filter(x=>x[ni]).map(x=>norm(x[ni])+"|"+(x[yi]||"")));
+ wlSrc="csv";wl=new Set(r.slice(1).filter(x=>x[ni]).map(x=>norm(x[ni])+"|"+(x[yi]||"")));
  try{localStorage.setItem("wl",JSON.stringify([...wl]))}catch(e){}
  wlState();render()};
-function wlState(){$("wlbtn").disabled=!wl;$("wlinfo").textContent=wl?wl.size+" films in your watchlist":""}
+function wlState(){$("wlbtn").disabled=!wl;
+ $("wlinfo").textContent=!wl?"":wlSrc==="synced"?`Synced with Letterboxd (@${wlUser}): ${wl.size} films`:`${wl.size} films in your imported watchlist`;
+ $("wlreset").hidden=!(wlSynced&&wlSrc==="csv")}
+$("wlreset").onclick=()=>{try{localStorage.removeItem("wl")}catch(e){}wl=wlSynced;wlSrc="synced";wlState();render()};
 const inWl=(t,y)=>wl&&(wl.has(norm(t)+"|"+(y||""))||wl.has(norm(t)+"|"));
 function render(){
  const q=norm($("q").value),c=$("cin").value,p=$("pass").value,v=$("ver").value,names=Object.fromEntries(CIN.map(x=>[x.id,x]));
