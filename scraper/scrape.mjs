@@ -9,6 +9,7 @@ const ok = r => r && r.title && /^\d{4}-\d\d-\d\d$/.test(r.date) && /^\d\d:\d\d$
 
 let out = [];
 for (const c of cinemas) {
+  await new Promise(r => setTimeout(r, 1500)); // be polite to the sources
   try {
     const rows = (await (c.tucine ? adapters.tucine : adapters[c.chain])(c)).filter(ok);
     if (!rows.length) throw new Error("no valid rows");
